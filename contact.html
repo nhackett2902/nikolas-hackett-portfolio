@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -63,9 +63,8 @@
           </div>
         </div>
 
-        <!-- Messages are sent straight from the page through Niko's Formspree form (data-endpoint).
-             If that is ever removed, the form falls back to opening the visitor's email app. -->
-        <form class="contact-form" action="mailto:nhackett2902@gmail.com" method="post" data-endpoint="https://formspree.io/f/xdezaryl">
+        <!-- Messages are sent through Niko's Formspree form. js/main.js sends them without leaving the page. -->
+        <form class="contact-form" action="https://formspree.io/f/xdezaryl" method="post">
           <h2>Send a Message</h2>
           <div class="form-group">
             <label for="name">Name</label>
@@ -80,6 +79,7 @@
             <textarea id="message" name="message" rows="6" required></textarea>
           </div>
           <button type="submit" class="submit-btn">Send Message</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
 
@@ -90,6 +90,6 @@
     </div>
   </main>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>

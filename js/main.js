@@ -275,41 +275,36 @@ if ('IntersectionObserver' in window) {
 }
 
 /* ---------- contact form ----------
-   With a Formspree URL in the form's data-endpoint it sends from the page.
-   Without one it opens the visitor's email app with the message filled in. */
+   Sends to the Formspree address in the form's action without leaving the page,
+   then clears the fields and says so underneath the button. */
 var contactForm = document.querySelector('.contact-form');
 if (contactForm) {
   contactForm.addEventListener('submit', function (e) {
     e.preventDefault();
     var form = e.target;
     var button = form.querySelector('.submit-btn');
+    var status = form.querySelector('.form-status');
     var originalText = button.textContent;
-    var endpoint = form.dataset.endpoint;
     ding();
 
-    if (!endpoint) {
-      var body = form.message.value + '\n\n' + form.name.value + '\n' + form.email.value;
-      var mailto = form.getAttribute('action') +
-        '?subject=' + encodeURIComponent('Message from ' + form.name.value) +
-        '&body=' + encodeURIComponent(body);
-      // let the bell ring before the email app takes over
-      setTimeout(function () { window.location.href = mailto; }, 450);
-      return;
-    }
-
+    status.textContent = '';
+    status.className = 'form-status';
     button.textContent = 'Sending...';
     button.disabled = true;
-    fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
       .then(function (response) {
         if (!response.ok) throw new Error('Failed to send');
         form.reset();
-        button.textContent = 'Message Sent!';
-        setTimeout(function () { button.textContent = originalText; button.disabled = false; }, 3000);
+        status.textContent = 'Message sent. Thank you, I’ll be in touch soon.';
+        status.className = 'form-status sent';
       })
       .catch(function () {
-        button.textContent = 'Error - Try Again';
+        status.textContent = 'Sorry, the message didn’t send. Please try again, or email me directly.';
+        status.className = 'form-status failed';
+      })
+      .then(function () {
+        button.textContent = originalText;
         button.disabled = false;
-        setTimeout(function () { button.textContent = originalText; }, 3000);
       });
   });
 }

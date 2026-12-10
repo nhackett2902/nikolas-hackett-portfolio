@@ -546,6 +546,10 @@ main.page {
 }
 .submit-btn:hover { background: var(--red); border-color: var(--red); }
 .submit-btn:disabled { opacity: .5; cursor: default; }
+.form-status { margin: 1rem 0 0; font-family: var(--type); letter-spacing: .04em; }
+.form-status:empty { display: none; }
+.form-status.sent { color: var(--yellow); }
+.form-status.failed { color: var(--red); }
 .contact {
   max-width: 44rem;
   margin: 0 auto 3rem;
