@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Nikolas Thomas Hackett</title>
+  <meta name="description" content="Nikolas Hackett is an American writer/director from Youngstown, Ohio, based in Chicago, Illinois.">
+  <link rel="icon" type="image/png" href="favicon.png?v=3">
+  <link rel="apple-touch-icon" href="favicon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="masthead" href="index.html">
+      <span class="name">Nikolas Thomas Hackett</span>
+      <span class="role">writer / director</span>
+    </a>
+    <br>
+    <nav class="banner" aria-label="Main">
+      <ul>
+        <li><a href="index.html">home</a></li>
+        <li><a href="bio.html">bio</a></li>
+        <li class="work">
+          <button type="button" aria-expanded="false" aria-haspopup="true">portfolio</button>
+          <ul class="submenu">
+            <li><a href="filmography.html">filmography</a></li>
+            <li><a href="bibliography.html">bibliography</a></li>
+            <li><a href="resume.html">resume / cv</a></li>
+          </ul>
+        </li>
+        <li><a href="reels.html">reels</a></li>
+        <li><a href="contact.html" aria-current="page">contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page wide">
+    <h1 class="page-title">Contact</h1>
+
+    <div class="with-sides">
+      <div class="side-photos shots left">
+        <a href="images/bts-script.jpg"><img src="images/bts-script.jpg" alt="Niko going over the script with the camera operator" width="1300" height="867" loading="lazy"></a>
+      </div>
+
+      <div class="mid">
+        <div class="contact">
+          <div class="row">
+            <span class="label">contact</span>
+            <span class="dots" aria-hidden="true"></span>
+            <a href="mailto:nhackett2902@gmail.com">nhackett2902@gmail.com</a>
+          </div>
+          <div class="row">
+            <span class="label"></span>
+            <span class="dots" aria-hidden="true"></span>
+            <a href="tel:+13309791728">+1.330.979.1728</a>
+          </div>
+        </div>
+
+        <!-- To have messages sent straight from the page (no email app needed),
+             put Niko's own Formspree URL in data-endpoint, e.g. https://formspree.io/f/xxxxxxxx -->
+        <form class="contact-form" action="mailto:nhackett2902@gmail.com" method="post" data-endpoint="">
+          <h2>Send a Message</h2>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+      </div>
+
+      <div class="side-photos shots right">
+        <a href="images/set-script.jpg"><img src="images/set-script.jpg" alt="Niko reading through the script on set beside an actor in clown makeup" width="1300" height="867" loading="lazy"></a>
+        <a href="images/portrait-duo.jpg"><img src="images/portrait-duo.jpg" alt="Niko standing beside a collaborator in a trench coat at dusk" width="900" height="1350" loading="lazy"></a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
