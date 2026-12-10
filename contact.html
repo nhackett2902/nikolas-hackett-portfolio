@@ -63,9 +63,9 @@
           </div>
         </div>
 
-        <!-- To have messages sent straight from the page (no email app needed),
-             put Niko's own Formspree URL in data-endpoint, e.g. https://formspree.io/f/xxxxxxxx -->
-        <form class="contact-form" action="mailto:nhackett2902@gmail.com" method="post" data-endpoint="">
+        <!-- Messages are sent straight from the page through Niko's Formspree form (data-endpoint).
+             If that is ever removed, the form falls back to opening the visitor's email app. -->
+        <form class="contact-form" action="mailto:nhackett2902@gmail.com" method="post" data-endpoint="https://formspree.io/f/xdezaryl">
           <h2>Send a Message</h2>
           <div class="form-group">
             <label for="name">Name</label>
