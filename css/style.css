@@ -148,9 +148,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--yellow); outlin
   position: relative;
   width: min(66vw, 680px);
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* the name is wider than the photo and stays centred over it */
 }
 .shirt-print {
   position: relative;
+  align-self: stretch;
   aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: 22px; /* rounded like a Super 8 frame */
@@ -172,14 +176,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--yellow); outlin
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.4 1.4 1.4 0 -1.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .shirt-title {
-  position: absolute;
-  top: 60%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  margin: 0;
+  margin: 0 0 .45em;
   padding: .12em .35em .02em;
   white-space: nowrap;
-  text-shadow: 0 0 .09em #000, 0 0 .3em rgba(0,0,0,.85), 0 .04em .12em #000;
   color: var(--red);
   font-family: var(--type);
   font-weight: 400;
@@ -219,6 +218,15 @@ main.page {
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--red);
+}
+.page-sub {
+  margin: -2.5rem 0 3rem;
+  text-align: center;
+  font-family: var(--type);
+  font-size: .85rem;
+  letter-spacing: .1em;
+  text-transform: lowercase;
+  color: var(--yellow);
 }
 
 /* bio */
@@ -438,7 +446,7 @@ main.page {
 
 /* reels */
 .reels { max-width: 62rem; margin: 0 auto; display: grid; gap: 2.5rem; }
-.reels .reel { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid #2a2927; }
+.reels .reel { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; }
 .reels .reel iframe { display: block; width: 100%; height: 100%; border: 0; }
 /* each reel is one frame on a strip of film: a band of film base with a row of
    sprocket holes punched through to the page above and below the picture */
@@ -597,6 +605,7 @@ main.page {
   .film .still { border-radius: 11px; }
   main.page { padding: 2.5rem 1.1rem 4rem; }
   .page-title { margin-bottom: 2rem; }
+  .page-sub { margin: -1.6rem 0 2rem; }
   .sound-toggle { font-size: .7rem; right: .5rem; bottom: .5rem; }
   .shirt { width: 80vw; }
 

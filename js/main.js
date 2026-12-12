@@ -16,16 +16,22 @@ function audio() {
     noise = actx.createBuffer(1, Math.floor(actx.sampleRate * 0.5), actx.sampleRate);
     var data = noise.getChannelData(0);
     for (var i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    for (var name in raw) decode(name);
   }
-  if (actx.state === 'suspended') actx.resume();
+  if (actx.state !== 'running' && !document.hidden) actx.resume();
   return actx;
 }
+// when the page is hidden (phone locked, tab switched) the sound is shut off completely,
+// so nothing plays in the background and the phone has no reason to show a media player
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden && actx && actx.state === 'running') actx.suspend();
+});
 
 // building blocks -------------------------------------------------
 // a burst of filtered noise
 function hiss(type, freq, q, vol, dur, delay) {
   var a = audio();
-  if (!a) return;
+  if (!a || document.hidden) return;
   var t = a.currentTime + (delay || 0);
   var src = a.createBufferSource();
   src.buffer = noise;
@@ -62,15 +68,35 @@ function strike(vol, bright) {
   hiss('bandpass', 1900, 2, v * 0.3, 0.014, back);
   hiss('lowpass', 400, 0.7, v * 0.35, 0.025, back);
 }
-// recorded typewriter sounds (sounds/*.wav). Plain <audio> elements, because they also
-// load when the page is opened straight from a folder. Until a file has loaded, or if it
-// is missing, the synthesised version below is used instead.
-var samples = {};
+// recorded typewriter sounds (sounds/*.wav). On the live site they are fetched and played
+// through the same audio context as everything else: that starts instantly, costs almost
+// nothing per key (so typing on a phone does not lag), and never shows up as a media
+// player on the lock screen. <audio> elements do all three badly, so they are only used
+// when the page is opened straight from a folder, where fetching files is not allowed.
+// Until a file has loaded, or if it is missing, the synthesised version is used instead.
+var samples = {};   // <audio> players, folder use only
+var raw = {};       // fetched files waiting for the audio context
+var buffers = {};   // decoded and ready to play
+var fromFolder = location.protocol === 'file:' || !window.fetch;
 var heard = false; // set once the visitor has clicked or typed; browsers block sound before that
-// each sound gets a few players that are loaded ahead of time and used in turn, so a
-// strike starts the instant it is asked for and fast typing can overlap itself
+function decode(name) {
+  var data = raw[name];
+  if (!data || !actx) return;
+  delete raw[name];
+  try {
+    actx.decodeAudioData(data, function (buf) { buffers[name] = buf; }, function () {});
+  } catch (e) {}
+}
 [['key', 5], ['space', 3], ['backspace', 3], ['return', 2]].forEach(function (s) {
   var name = s[0];
+  if (!fromFolder) {
+    fetch('sounds/' + name + '.wav')
+      .then(function (r) { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); })
+      .then(function (data) { raw[name] = data; decode(name); })
+      .catch(function () {});
+    return;
+  }
+  // a few players per sound, loaded ahead of time and used in turn, so fast typing can overlap itself
   for (var i = 0; i < s[1]; i++) {
     var el = new Audio();
     el.preload = 'auto';
@@ -82,8 +108,22 @@ var heard = false; // set once the visitor has clicked or typed; browsers block 
   }
 });
 function sample(name, vol, vary) {
+  if (!soundOn || document.hidden) return false;
+  if (!fromFolder) {
+    var a = audio(); // also starts decoding on the first press
+    if (!a || !buffers[name]) return false;
+    var src = a.createBufferSource();
+    src.buffer = buffers[name];
+    // every strike a touch different in pitch, so repeated keys are not identical
+    if (vary) src.playbackRate.value = 1 - vary + Math.random() * vary * 2;
+    var g = a.createGain();
+    g.gain.value = vol;
+    src.connect(g); g.connect(a.destination);
+    src.start();
+    return true;
+  }
   var set = samples[name];
-  if (!soundOn || !set) return false;
+  if (!set) return false;
   var el = set.els[set.next++ % set.els.length];
   try { el.currentTime = 0; } catch (e) {}
   el.volume = vol;
@@ -394,7 +434,7 @@ document.querySelectorAll('.download-link').forEach(function (link) {
     }
     if (window.RESUME_PDF) { save(); return; }
     var s = document.createElement('script');
-    s.src = 'js/resume-pdf.js';
+    s.src = 'js/resume-pdf.js?v=2';
     s.onload = save;
     s.onerror = function () { window.location.href = link.href; };
     document.head.appendChild(s);
