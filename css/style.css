@@ -220,10 +220,11 @@ main.page {
   color: var(--red);
 }
 .page-sub {
-  margin: -2.5rem 0 3rem;
+  margin: -3.5rem 0 3rem;
   text-align: center;
   font-family: var(--type);
-  font-size: .85rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
   letter-spacing: .1em;
   text-transform: lowercase;
   color: var(--yellow);
@@ -605,7 +606,7 @@ main.page {
   .film .still { border-radius: 11px; }
   main.page { padding: 2.5rem 1.1rem 4rem; }
   .page-title { margin-bottom: 2rem; }
-  .page-sub { margin: -1.6rem 0 2rem; }
+  .page-sub { margin: -2.3rem 0 2rem; font-size: 1rem; }
   .sound-toggle { font-size: .7rem; right: .5rem; bottom: .5rem; }
   .shirt { width: 80vw; }
 
